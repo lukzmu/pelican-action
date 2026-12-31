@@ -8,16 +8,26 @@ You want to select a specific action in your workflow. Be sure to see the `name`
 
 ```
 steps:
-    - uses: lukzmu/reusable-actions/setup-python@v3
+    - uses: lukzmu/reusable-actions/setup-python@v4
       with:
         python-version: "3.14"
+```
+
+`setup-python` installs the latest `uv` by default. Pin a version when you need to:
+
+```
+steps:
+    - uses: lukzmu/reusable-actions/setup-python@v4
+      with:
+        python-version: "3.14"
+        uv-version: "0.14.0"
 ```
 
 🌟 Now `code-quality` also supports monorepository setup:
 
 ```
 steps:
-    - uses: lukzmu/reusable-actions/code-quality@v3
+    - uses: lukzmu/reusable-actions/code-quality@v4
       with:
         project-directory: your/monorepo/path
         main-module: module_name
